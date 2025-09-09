@@ -1,0 +1,414 @@
+{
+  "executive_summary": {
+    "vision": "Create an intuitive DJ mixing interface that transforms the complex art of AI prompt engineering into a visual, interactive experience. Users can 'mix' prompt components like a DJ mixes tracks, creating perfectly tuned prompts through a three-stage process: XML Template Selection → XML Specification Tuning → JSON Output Generation.",
+    "problem": "AI prompt engineering is currently a complex, manual process that requires deep technical knowledge. Developers struggle with inconsistent results, spend excessive time iterating on prompts, and lack systematic approaches to optimize AI interactions. Most developers write prompts ad-hoc, leading to suboptimal AI performance and wasted development time.",
+    "solution": "A visual DJ mixing console that sits above chat interfaces, providing professional-grade prompt engineering tools through an intuitive interface. Users select role-based XML templates, tune specifications with visual controls (sliders, knobs, faders), and automatically generate optimized JSON prompts ready for copy-paste into any AI model."
+  },
+  "goals": {
+    "mvp_goals": [
+      "Reduce prompt creation time from 5-10 minutes to under 30 seconds",
+      "Enable non-experts to create professional-quality structured prompts",
+      "Provide systematic approach to prompt optimization with visual feedback",
+      "Support both XML and JSON prompt formats with seamless conversion",
+      "Integrate seamlessly above existing chat interfaces without disruption",
+      "Create reusable preset system for common development scenarios",
+      "Deliver consistent, high-quality AI responses through structured prompts"
+    ],
+    "non_goals": [
+      "Replace existing chat interfaces or AI models",
+      "Provide AI model hosting or inference capabilities",
+      "Support every possible prompt engineering technique in MVP",
+      "Build a full-featured IDE or code editor",
+      "Create a social network or community platform (MVP focus)",
+      "Support mobile-first experience (desktop optimization priority)",
+      "Provide real-time collaboration features in MVP"
+    ]
+  },
+  "personas": [
+    {
+      "name": "Alex - Senior Software Developer",
+      "role": "Primary User",
+      "pain_points": [
+        "Spends 20+ minutes crafting complex prompts for code review tasks",
+        "Inconsistent AI results require multiple prompt iterations",
+        "Difficulty maintaining prompt quality across team members",
+        "No systematic way to optimize prompts for specific use cases",
+        "Copy-pasting and manually editing prompts is error-prone"
+      ],
+      "motivations": [
+        "Wants to focus on coding rather than prompt engineering",
+        "Needs consistent, high-quality AI assistance",
+        "Values tools that improve development velocity",
+        "Prefers visual interfaces over text-based configuration",
+        "Wants to share best practices with team members"
+      ]
+    },
+    {
+      "name": "Sarah - Product Manager",
+      "role": "Secondary User",
+      "pain_points": [
+        "Struggles to create effective prompts for feature specifications",
+        "Limited technical knowledge makes advanced prompting difficult",
+        "Needs consistent format for AI-generated product documents",
+        "Time-consuming trial-and-error process for prompt optimization",
+        "Difficulty ensuring quality standards in AI-generated content"
+      ],
+      "motivations": [
+        "Wants professional results without technical complexity",
+        "Needs templates for common product management tasks",
+        "Values consistency and quality in generated outputs",
+        "Prefers guided experience over open-ended tools",
+        "Wants to leverage AI without becoming a prompt engineer"
+      ]
+    },
+    {
+      "name": "Marcus - Prompt Engineering Consultant",
+      "role": "Power User",
+      "pain_points": [
+        "Needs advanced control over every aspect of prompt structure",
+        "Wants to create and share complex prompt templates",
+        "Requires detailed analytics on prompt performance",
+        "Needs to train others in systematic prompt engineering",
+        "Wants integration with multiple AI models and platforms"
+      ],
+      "motivations": [
+        "Seeks professional-grade prompt engineering tools",
+        "Values precision and control over simplicity",
+        "Wants to establish best practices and standards",
+        "Needs to demonstrate ROI of systematic prompt engineering",
+        "Wants to build reusable assets for client projects"
+      ]
+    }
+  ],
+  "user_journeys": [
+    {
+      "persona": "Alex - Senior Developer",
+      "journey_steps": [
+        "Opens development environment with PromptMixer above chat window",
+        "Selects 'Senior Developer' role template and 'Code Review' use case",
+        "Adjusts expertise slider to 'Expert' and temperature to 0.2 for deterministic output",
+        "Increases specificity to 'Detailed' for comprehensive code analysis",
+        "Adds custom constraints for security and performance focus",
+        "Reviews live XML preview showing structured prompt with his specifications",
+        "Clicks 'Generate JSON' to create final structured prompt",
+        "Copies JSON prompt and pastes into Claude/GPT interface",
+        "Receives consistently high-quality code review with proper structure",
+        "Saves configuration as 'Security Code Review' preset for future use"
+      ]
+    },
+    {
+      "persona": "Sarah - Product Manager",
+      "journey_steps": [
+        "Accesses PromptMixer through web interface above chat window",
+        "Browses template library and selects 'Product Manager' + 'PRD Creation'",
+        "Uses default settings but adjusts verbosity to 'Detailed' for comprehensive output",
+        "Adds context about target user personas and business objectives",
+        "Previews XML structure showing organized sections (goals, personas, features)",
+        "Generates JSON prompt with structured output format for PRDs",
+        "Copies prompt and uses with AI to generate initial PRD draft",
+        "Reviews structured output with consistent formatting and completeness",
+        "Saves as 'Standard PRD Template' for team standardization"
+      ]
+    },
+    {
+      "persona": "Marcus - Prompt Engineering Consultant",
+      "journey_steps": [
+        "Launches PromptMixer for advanced client project customization",
+        "Creates custom template by combining 'Solutions Architect' + 'System Design'",
+        "Fine-tunes all six mixing controls for optimal client requirements",
+        "Adds sophisticated constraints including compliance and security standards",
+        "Injects client-specific context and industry domain knowledge",
+        "Reviews advanced XML structure with nested specifications",
+        "Generates complex JSON prompt with detailed validation requirements",
+        "Tests prompt with multiple AI models for consistency verification",
+        "Exports template configuration for client team standardization",
+        "Tracks performance metrics and iterates for optimization"
+      ]
+    }
+  ],
+  "core_features": {
+    "must_have": [
+      "Three-stage mixing process (XML Template → XML Tuning → JSON Output)",
+      "Role-based template library (10+ professional roles and use cases)",
+      "Six interactive mixing controls (Role, Personality, Request, Format, Constraints, Evals)",
+      "Real-time preview of XML and JSON output with syntax highlighting",
+      "One-click copy-to-clipboard functionality for generated prompts",
+      "Compact interface design that sits above chat windows (max 200px height)",
+      "Preset save/load system for reusable configurations",
+      "Visual feedback system (sliders, knobs, faders) with professional audio aesthetics",
+      "Template validation to ensure well-formed XML and JSON output",
+      "Basic analytics (token count, estimated cost, complexity score)"
+    ],
+    "nice_to_have_future": [
+      "GitHub repository integration for automatic context injection",
+      "Advanced effects rack (creativity boost, compression, clarity modifiers)",
+      "A/B testing interface for prompt optimization",
+      "Community preset sharing and marketplace",
+      "Multi-model testing and comparison",
+      "Real-time collaboration features",
+      "Mobile responsive interface",
+      "Plugin system for custom prompt types",
+      "Advanced analytics dashboard with success rate tracking",
+      "Integration with popular IDEs (VS Code, Cursor, JetBrains)"
+    ]
+  },
+  "functional_requirements": [
+    {
+      "feature": "Template Selection System",
+      "requirement": "Users must be able to select from pre-built XML templates based on role and use case combinations",
+      "acceptance_criteria": [
+        "Template library contains minimum 10 role + use case combinations",
+        "Templates cover development, product, analysis, and creative domains",
+        "Each template includes well-formed XML structure with 6 core sections",
+        "Template preview shows XML structure before selection",
+        "Search and filter functionality for template discovery",
+        "Templates are validated for XML syntax and completeness"
+      ]
+    },
+    {
+      "feature": "Interactive Mixing Controls",
+      "requirement": "Six visual controls allow real-time tuning of prompt specifications with immediate preview",
+      "acceptance_criteria": [
+        "Role expertise slider (0-100) adjusts experience level and technical depth",
+        "Temperature knob (0.0-1.0) controls AI creativity vs determinism",
+        "Specificity fader (0-100) adjusts detail level and comprehensiveness",
+        "Format selector provides structured vs narrative output options",
+        "Constraints multi-select allows technical, quality, and business limitations",
+        "Evals builder creates success criteria and validation requirements",
+        "All controls update XML preview in real-time (<100ms response)",
+        "Visual feedback shows control positions with professional styling"
+      ]
+    },
+    {
+      "feature": "XML to JSON Conversion Engine",
+      "requirement": "Automatic conversion from tuned XML to structured JSON prompt format",
+      "acceptance_criteria": [
+        "Generates valid JSON following established schema structure",
+        "Maintains all XML specifications in appropriate JSON sections",
+        "Includes role, task, output_format, constraints, quality_standards, validation",
+        "Handles nested objects and arrays correctly",
+        "Validates JSON syntax and schema compliance",
+        "Conversion completes in under 500ms for typical prompts",
+        "Error handling for malformed XML inputs",
+        "Option to preview both XML and JSON formats"
+      ]
+    },
+    {
+      "feature": "Copy and Integration System",
+      "requirement": "Generated prompts must be easily copyable and sendable to AI interfaces",
+      "acceptance_criteria": [
+        "One-click copy-to-clipboard with success confirmation",
+        "Support for both XML and JSON format copying",
+        "Optional direct send to chat interface (if supported)",
+        "Preserves formatting and structure in clipboard",
+        "Works across major browsers (Chrome, Firefox, Safari)",
+        "Handles large prompts without truncation",
+        "Copy includes metadata (template name, creation date) as comments"
+      ]
+    },
+    {
+      "feature": "Preset Management System",
+      "requirement": "Users can save, load, and organize mixing configurations for reuse",
+      "acceptance_criteria": [
+        "Save current mixer configuration with custom name and description",
+        "Load saved presets with all control positions restored",
+        "Organize presets by category (development, product, analysis, etc.)",
+        "Export/import preset files for sharing",
+        "Preset validation ensures compatibility",
+        "Maximum 50 presets per user for performance",
+        "Search and filter saved presets",
+        "Duplicate detection and prevention"
+      ]
+    },
+    {
+      "feature": "Interface Integration",
+      "requirement": "Compact interface integrates above chat windows without disrupting workflow",
+      "acceptance_criteria": [
+        "Maximum height of 200px in expanded state",
+        "Collapsible to 40px when minimized",
+        "Fixed position above chat interface",
+        "Does not interfere with chat functionality",
+        "Responsive to window resizing",
+        "Professional dark theme with audio equipment styling",
+        "Keyboard shortcuts for power users",
+        "Accessibility compliance (WCAG 2.1 AA)"
+      ]
+    }
+  ],
+  "non_functional_requirements": [
+    {
+      "category": "performance",
+      "requirements": [
+        "Initial load time under 2 seconds on typical broadband connection",
+        "Real-time control updates respond within 100ms",
+        "XML to JSON conversion completes within 500ms",
+        "Template loading and switching under 200ms",
+        "Memory usage under 50MB for typical session",
+        "Smooth 60fps animations for control interactions",
+        "Efficient DOM updates to prevent chat interface lag"
+      ]
+    },
+    {
+      "category": "security",
+      "requirements": [
+        "No sensitive data stored in browser localStorage",
+        "Secure API communication with HTTPS only",
+        "Input validation for all user-generated content",
+        "XSS protection for dynamic content rendering",
+        "CORS properly configured for API endpoints",
+        "No execution of user-provided code or scripts",
+        "Privacy-compliant analytics (no PII collection)"
+      ]
+    },
+    {
+      "category": "scalability",
+      "requirements": [
+        "Support 1000+ concurrent users without performance degradation",
+        "Template library expandable to 100+ templates",
+        "Preset system scales to 50 presets per user",
+        "API rate limiting to prevent abuse",
+        "CDN distribution for static assets",
+        "Database optimization for preset storage and retrieval",
+        "Horizontal scaling capability for increased load"
+      ]
+    },
+    {
+      "category": "compliance",
+      "requirements": [
+        "WCAG 2.1 AA accessibility compliance",
+        "GDPR compliance for European users",
+        "No storage of AI model API keys or credentials",
+        "Clear privacy policy and terms of service",
+        "Data retention policies for user preferences",
+        "Audit logging for security and debugging",
+        "Content Security Policy implementation"
+      ]
+    }
+  ],
+  "success_metrics": [
+    {
+      "category": "user_adoption",
+      "kpis": [
+        "70% of target users try the mixer within first week of availability",
+        "40% become regular users (3+ times per week) within 30 days",
+        "User retention rate of 60% after 90 days",
+        "Net Promoter Score (NPS) of 50+ among active users"
+      ]
+    },
+    {
+      "category": "productivity_impact",
+      "kpis": [
+        "50% reduction in time to create effective prompts",
+        "60% fewer prompt iterations needed to achieve desired results",
+        "80% of users report improved AI response quality",
+        "Average prompt creation time under 30 seconds"
+      ]
+    },
+    {
+      "category": "feature_usage",
+      "kpis": [
+        "90% of users utilize template selection feature",
+        "75% actively use mixing controls (not just defaults)",
+        "50% create and save custom presets",
+        "80% prefer JSON output format over XML"
+      ]
+    },
+    {
+      "category": "technical_performance",
+      "kpis": [
+        "99.9% uptime during business hours",
+        "Average page load time under 1.5 seconds",
+        "Zero critical bugs in production for 30-day periods",
+        "API response times under 200ms for 95th percentile"
+      ]
+    }
+  ],
+  "risks_and_assumptions": [
+    {
+      "risk": "User adoption may be slow due to learning curve",
+      "mitigation": "Provide comprehensive onboarding tutorial, pre-loaded presets, and contextual help system"
+    },
+    {
+      "risk": "AI model changes could break prompt compatibility",
+      "mitigation": "Design flexible JSON schema, maintain version compatibility, provide migration tools"
+    },
+    {
+      "risk": "Performance issues with complex real-time updates",
+      "mitigation": "Implement debouncing, optimize rendering, use web workers for heavy computations"
+    },
+    {
+      "risk": "Template library may become overwhelming",
+      "mitigation": "Smart categorization, search functionality, personalized recommendations"
+    },
+    {
+      "risk": "Integration challenges with different chat interfaces",
+      "mitigation": "Focus on browser extension approach, provide fallback standalone mode"
+    },
+    {
+      "risk": "Competition from AI companies building similar tools",
+      "mitigation": "Focus on superior UX, open ecosystem, rapid feature iteration"
+    }
+  ],
+  "release_plan": {
+    "milestones": [
+      {
+        "name": "Alpha Release (MVP Core)",
+        "timeline": "Week 1-4",
+        "features": [
+          "Basic three-stage mixing process",
+          "10 starter templates",
+          "Core mixing controls",
+          "XML/JSON conversion",
+          "Copy-to-clipboard functionality"
+        ],
+        "success_criteria": "Internal team can successfully generate prompts in under 60 seconds"
+      },
+      {
+        "name": "Beta Release (Enhanced UX)",
+        "timeline": "Week 5-8",
+        "features": [
+          "Professional DJ interface styling",
+          "Preset save/load system",
+          "Enhanced template library (20+ templates)",
+          "Performance optimizations",
+          "Basic analytics"
+        ],
+        "success_criteria": "10 beta users achieve target productivity metrics"
+      },
+      {
+        "name": "Public Release (Production Ready)",
+        "timeline": "Week 9-12",
+        "features": [
+          "Full accessibility compliance",
+          "Complete error handling",
+          "Documentation and tutorials",
+          "Performance monitoring",
+          "User feedback system"
+        ],
+        "success_criteria": "Ready for 1000+ concurrent users with 99.9% uptime"
+      }
+    ],
+    "timeline": "12-week development cycle from kickoff to public release",
+    "dependencies": [
+      "Design system and component library completion",
+      "Backend API infrastructure setup",
+      "Template content creation and validation",
+      "Beta user recruitment and onboarding",
+      "Integration testing with popular AI platforms"
+    ]
+  },
+  "future_considerations": [
+    "Repository integration for automatic context injection from GitHub/GitLab",
+    "Advanced effects rack with sophisticated prompt modifiers",
+    "Community marketplace for sharing and discovering templates",
+    "Multi-model testing and A/B comparison capabilities",
+    "Real-time collaborative mixing sessions for teams",
+    "Mobile app for on-the-go prompt creation",
+    "Enterprise features (SSO, team management, analytics dashboard)",
+    "Plugin architecture for custom prompt types and integrations",
+    "AI-powered prompt optimization suggestions",
+    "Integration with popular development tools (VS Code, Slack, Notion)",
+    "Advanced analytics with success rate tracking and optimization recommendations",
+    "White-label solutions for AI companies to embed in their platforms"
+  ]
+}

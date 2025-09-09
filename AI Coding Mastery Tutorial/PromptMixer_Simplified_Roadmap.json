@@ -1,0 +1,448 @@
+{
+  "prd": {
+    "executive_summary": {
+      "vision": "Create a single-page HTML DJ mixing interface that transforms AI prompt engineering into a simple, visual experience through a three-stage process: XML Template Selection → XML Specification Tuning → JSON Output Generation.",
+      "problem": "AI prompt engineering requires deep technical knowledge, leading to inconsistent results and wasted development time. Developers need a systematic, visual approach to create optimized prompts quickly.",
+      "solution": "A minimalist HTML-based DJ mixing console with essential controls (dropdowns, sliders, text areas) that generates structured JSON prompts ready for copy-paste into any AI model."
+    },
+    "core_constraints": {
+      "implementation": "Single HTML file with embedded CSS/JavaScript",
+      "ui_philosophy": "Minimalistic, functional-first design",
+      "deployment": "No build process, runs directly in browser",
+      "dependencies": "No external libraries, vanilla JavaScript only"
+    },
+    "simplified_value_proposition": "Transform 10+ minute prompt creation into 2-minute systematic mixing with consistent, professional results using a single HTML file",
+    "primary_user_journey": {
+      "steps": [
+        "Open single HTML file in browser",
+        "Select role from dropdown (Developer, Product Manager, etc.)",
+        "Select use case from dropdown (Code Review, Feature Spec, etc.)",
+        "Adjust 3 key sliders: Expertise Level, Detail Level, Creativity",
+        "Review generated XML in preview area",
+        "Click 'Generate JSON' button",
+        "Copy JSON from text area and paste into AI interface"
+      ],
+      "target_time": "Under 2 minutes",
+      "success_criteria": "Works in any modern browser without setup"
+    }
+  },
+  "phased_roadmap": {
+    "phases": [
+      {
+        "phase": "Phase 1 - MVP Single File",
+        "timeline": "2 weeks",
+        "objective": "Create a fully functional single HTML file that demonstrates the three-stage mixing process with minimal but effective UI",
+        "features": [
+          {
+            "name": "Basic Three-Stage Interface",
+            "description": "Three clearly labeled sections: Template Selection, Tuning Controls, Output Generation",
+            "implementation": "HTML divs with simple borders and basic CSS grid layout"
+          },
+          {
+            "name": "Template Selection System",
+            "description": "Two dropdowns: Role (5 options) and Use Case (5 options per role)",
+            "implementation": "Native HTML select elements with hardcoded options"
+          },
+          {
+            "name": "Essential Mixing Controls",
+            "description": "3 HTML range sliders: Expertise Level (0-100), Detail Level (0-100), Creativity (0-100)",
+            "implementation": "HTML input type='range' with real-time value display"
+          },
+          {
+            "name": "XML Preview Area",
+            "description": "Text area showing generated XML with basic formatting",
+            "implementation": "Readonly textarea with monospace font, updates on control change"
+          },
+          {
+            "name": "JSON Generation Engine",
+            "description": "JavaScript function that converts XML structure to JSON format",
+            "implementation": "Pure JavaScript object transformation with template literals"
+          },
+          {
+            "name": "Copy-to-Clipboard Functionality",
+            "description": "Button that copies JSON output to clipboard with success feedback",
+            "implementation": "navigator.clipboard.writeText() with basic success/error alerts"
+          },
+          {
+            "name": "Responsive Layout",
+            "description": "Works on desktop and tablet (mobile not priority)",
+            "implementation": "CSS Grid with media queries, min 768px width"
+          }
+        ],
+        "technical_tasks": [
+          {
+            "task": "Create HTML structure with semantic sections",
+            "estimated_effort": "1 day",
+            "dependencies": [],
+            "details": "Basic HTML5 structure with header, main sections, and footer"
+          },
+          {
+            "task": "Implement CSS layout with grid system",
+            "estimated_effort": "1 day", 
+            "dependencies": ["HTML structure"],
+            "details": "CSS Grid for three-column layout, basic typography, minimal styling"
+          },
+          {
+            "task": "Build template selection logic with hardcoded templates",
+            "estimated_effort": "2 days",
+            "dependencies": ["HTML structure"],
+            "details": "JavaScript objects for 25 role+usecase combinations, dropdown population"
+          },
+          {
+            "task": "Create slider controls with real-time XML generation",
+            "estimated_effort": "2 days",
+            "dependencies": ["Template logic"],
+            "details": "Event listeners for range inputs, XML template string generation"
+          },
+          {
+            "task": "Implement XML to JSON conversion engine",
+            "estimated_effort": "3 days",
+            "dependencies": ["XML generation"],
+            "details": "Parser for XML structure, JSON schema mapping, validation"
+          },
+          {
+            "task": "Add clipboard functionality and user feedback",
+            "estimated_effort": "1 day",
+            "dependencies": ["JSON conversion"],
+            "details": "Clipboard API integration, success/error UI feedback"
+          },
+          {
+            "task": "Testing and cross-browser compatibility",
+            "estimated_effort": "2 days",
+            "dependencies": ["All features complete"],
+            "details": "Test in Chrome, Firefox, Safari, Edge. Handle clipboard permissions."
+          }
+        ],
+        "dependencies": [
+          "5 core role templates (Developer, Product Manager, Analyst, Creative, Reviewer)",
+          "XML template structure definition matching Context Engineering Foundations",
+          "JSON output schema compatible with modern AI models",
+          "No external dependencies - everything embedded in single file"
+        ],
+        "risks": [
+          {
+            "risk": "Single file size may become unwieldy with embedded templates",
+            "probability": "Medium",
+            "impact": "Low",
+            "mitigation": "Keep templates concise, use JavaScript template literals for readability"
+          },
+          {
+            "risk": "Clipboard API may not work in all browsers or contexts",
+            "probability": "Medium", 
+            "impact": "Medium",
+            "mitigation": "Provide fallback with select-all text area, clear usage instructions"
+          },
+          {
+            "risk": "XML to JSON conversion may lose important prompt nuances",
+            "probability": "High",
+            "impact": "High",
+            "mitigation": "Start with simple 1:1 mapping, validate with actual AI model responses"
+          },
+          {
+            "risk": "Minimalist UI may be too basic for user adoption",
+            "probability": "Medium",
+            "impact": "Medium",
+            "mitigation": "Focus on functionality first, add minimal visual feedback and polish"
+          }
+        ],
+        "success_criteria": [
+          "Single HTML file under 500KB that works in all major browsers",
+          "Users can generate working JSON prompts in under 2 minutes",
+          "Generated prompts produce measurably better AI responses than ad-hoc prompts",
+          "3/3 test users complete full workflow without assistance or documentation",
+          "File can be downloaded and run locally without any server or build process",
+          "All JavaScript executes without errors in browser console"
+        ]
+      },
+      {
+        "phase": "Phase 2 - Enhanced Single File",
+        "timeline": "3 weeks",
+        "objective": "Enhance the single HTML file with more templates, better UX, and advanced features while maintaining simplicity",
+        "features": [
+          {
+            "name": "Extended Template Library",
+            "description": "15+ role and use case combinations with better categorization",
+            "implementation": "Expanded JavaScript template objects, grouped dropdowns"
+          },
+          {
+            "name": "Enhanced Mixing Controls",
+            "description": "5 controls: Expertise, Detail, Creativity, Format Style, Constraint Level",
+            "implementation": "Additional range sliders with labels and value indicators"
+          },
+          {
+            "name": "Preset Save/Load System",
+            "description": "Save configurations to localStorage, quick load buttons",
+            "implementation": "JavaScript localStorage with JSON serialization"
+          },
+          {
+            "name": "Improved Visual Feedback",
+            "description": "Better visual indicators, progress feedback, validation states",
+            "implementation": "CSS animations, color-coded states, loading indicators"
+          },
+          {
+            "name": "Advanced Preview System",
+            "description": "Tabbed preview showing XML and JSON side-by-side",
+            "implementation": "JavaScript tab switching, syntax highlighting with CSS"
+          },
+          {
+            "name": "Template Customization",
+            "description": "Inline editing of selected template before mixing",
+            "implementation": "Editable textarea for template modification"
+          },
+          {
+            "name": "Export/Import Functionality",
+            "description": "Download/upload preset configurations as JSON files",
+            "implementation": "File API for download/upload with drag-and-drop support"
+          },
+          {
+            "name": "Basic Analytics",
+            "description": "Track usage patterns, most-used templates, performance metrics",
+            "implementation": "localStorage-based analytics with optional data export"
+          }
+        ],
+        "technical_tasks": [
+          {
+            "task": "Expand template library and categorization system",
+            "estimated_effort": "3 days",
+            "dependencies": ["Phase 1 completion"],
+            "details": "Create 15+ professional templates, improve dropdown UX with categories"
+          },
+          {
+            "task": "Add two additional mixing controls with validation",
+            "estimated_effort": "2 days",
+            "dependencies": ["Template expansion"],
+            "details": "Format Style and Constraint Level sliders with impact on XML generation"
+          },
+          {
+            "task": "Implement localStorage-based preset system",
+            "estimated_effort": "3 days",
+            "dependencies": ["Enhanced controls"],
+            "details": "Save/load state, preset naming, quick access buttons, data validation"
+          },
+          {
+            "task": "Create tabbed preview system with basic syntax highlighting",
+            "estimated_effort": "4 days",
+            "dependencies": ["Preset system"],
+            "details": "CSS-based tab switching, XML/JSON highlighting with regex patterns"
+          },
+          {
+            "task": "Build template customization interface",
+            "estimated_effort": "3 days",
+            "dependencies": ["Preview system"],
+            "details": "Editable template area, validation, integration with mixing controls"
+          },
+          {
+            "task": "Add file export/import with drag-and-drop",
+            "estimated_effort": "4 days",
+            "dependencies": ["Template customization"],
+            "details": "File API integration, JSON validation, drag-and-drop UI feedback"
+          },
+          {
+            "task": "Implement basic analytics and usage tracking",
+            "estimated_effort": "2 days",
+            "dependencies": ["File operations"],
+            "details": "localStorage-based metrics, usage dashboard, privacy-compliant tracking"
+          },
+          {
+            "task": "UI polish and responsive improvements",
+            "estimated_effort": "4 days",
+            "dependencies": ["All features integrated"],
+            "details": "CSS improvements, animations, mobile responsiveness, accessibility"
+          }
+        ],
+        "dependencies": [
+          "Phase 1 user feedback and validation",
+          "15+ professionally crafted templates based on real use cases",
+          "User research on most-needed features and controls",
+          "Performance testing with larger template library"
+        ],
+        "risks": [
+          {
+            "risk": "Single file complexity may impact performance and maintainability",
+            "probability": "High",
+            "impact": "Medium",
+            "mitigation": "Modularize JavaScript with clear functions, minimize DOM operations"
+          },
+          {
+            "risk": "localStorage limits may restrict preset functionality",
+            "probability": "Medium",
+            "impact": "Medium", 
+            "mitigation": "Implement preset cleanup, warn users of storage limits, provide export"
+          },
+          {
+            "risk": "Template customization may break XML/JSON generation",
+            "probability": "Medium",
+            "impact": "High",
+            "mitigation": "Validate template syntax, provide reset functionality, user warnings"
+          },
+          {
+            "risk": "Feature creep may compromise single-file simplicity",
+            "probability": "High",
+            "impact": "High",
+            "mitigation": "Strict feature prioritization, maintain functionality over polish"
+          }
+        ],
+        "success_criteria": [
+          "Single HTML file under 800KB with 15+ templates and enhanced features",
+          "Users create optimized prompts in under 90 seconds",
+          "80% of users successfully use preset save/load functionality",
+          "Template customization works without breaking core functionality",
+          "File maintains performance with responsive interactions (<200ms)",
+          "Enhanced features increase user satisfaction by 50% vs Phase 1"
+        ]
+      },
+      {
+        "phase": "Phase 3 - Advanced Single File",
+        "timeline": "4 weeks",
+        "objective": "Create the most advanced single-file prompt mixer with professional features while maintaining portability and simplicity",
+        "features": [
+          {
+            "name": "Smart Template Recommendations",
+            "description": "AI-like suggestions based on role, use case, and usage patterns",
+            "implementation": "JavaScript pattern matching and recommendation algorithm"
+          },
+          {
+            "name": "Multi-Model Output Support",
+            "description": "Generate optimized prompts for Claude, GPT, Gemini with format variations",
+            "implementation": "Model-specific JSON schema variations and formatting"
+          },
+          {
+            "name": "Advanced Effects Rack",
+            "description": "6 effect modifiers: Creativity Boost, Compression, Clarity, Focus, Context, Iteration",
+            "implementation": "Additional sliders that modify template parameters"
+          },
+          {
+            "name": "Prompt Performance Scoring",
+            "description": "Estimate prompt effectiveness based on structure, clarity, and completeness",
+            "implementation": "JavaScript scoring algorithm with visual feedback"
+          },
+          {
+            "name": "Batch Processing Mode",
+            "description": "Generate multiple prompt variations for A/B testing",
+            "implementation": "Batch generation with variation controls and comparison view"
+          },
+          {
+            "name": "Template Validation System",
+            "description": "Real-time validation of XML structure and JSON output",
+            "implementation": "JavaScript validation with error highlighting and suggestions"
+          },
+          {
+            "name": "Advanced Analytics Dashboard",
+            "description": "Usage insights, performance metrics, optimization recommendations",
+            "implementation": "Data visualization with CSS and JavaScript charts"
+          },
+          {
+            "name": "Sharing and Collaboration",
+            "description": "Generate shareable URLs for configurations, team preset exchange",
+            "implementation": "URL encoding/decoding of configurations, Base64 compression"
+          }
+        ],
+        "technical_tasks": [
+          {
+            "task": "Build recommendation engine with pattern matching",
+            "estimated_effort": "5 days",
+            "dependencies": ["Phase 2 completion"],
+            "details": "Algorithm for template suggestions based on user behavior and preferences"
+          },
+          {
+            "task": "Implement multi-model output with format variations",
+            "estimated_effort": "6 days",
+            "dependencies": ["Recommendation engine"],
+            "details": "Claude/GPT/Gemini specific formatting, model selection UI"
+          },
+          {
+            "task": "Create advanced effects rack with 6 modifier controls",
+            "estimated_effort": "4 days",
+            "dependencies": ["Multi-model support"],
+            "details": "Effect algorithms that modify base templates, cumulative effect handling"
+          },
+          {
+            "task": "Develop prompt scoring algorithm with visual feedback",
+            "estimated_effort": "5 days",
+            "dependencies": ["Effects rack"],
+            "details": "Scoring based on completeness, clarity, structure, visual score display"
+          },
+          {
+            "task": "Build batch processing mode with comparison interface",
+            "estimated_effort": "6 days",
+            "dependencies": ["Scoring system"],
+            "details": "Generate multiple variations, side-by-side comparison, batch export"
+          },
+          {
+            "task": "Implement comprehensive validation system",
+            "estimated_effort": "4 days",
+            "dependencies": ["Batch processing"],
+            "details": "Real-time XML/JSON validation, error highlighting, fix suggestions"
+          },
+          {
+            "task": "Create analytics dashboard with data visualization",
+            "estimated_effort": "5 days",
+            "dependencies": ["Validation system"],
+            "details": "CSS-based charts, usage metrics, performance insights"
+          },
+          {
+            "task": "Add sharing functionality with URL encoding",
+            "estimated_effort": "4 days",
+            "dependencies": ["Analytics dashboard"],
+            "details": "Configuration encoding/decoding, shareable URLs, preset exchange"
+          },
+          {
+            "task": "Final optimization and comprehensive testing",
+            "estimated_effort": "5 days",
+            "dependencies": ["All features complete"],
+            "details": "Performance optimization, cross-browser testing, user acceptance testing"
+          }
+        ],
+        "dependencies": [
+          "Phase 2 successful adoption and user feedback",
+          "Advanced template library with 25+ professional templates",
+          "Multi-model prompt format research and validation",
+          "User research on professional prompt engineering workflows"
+        ],
+        "risks": [
+          {
+            "risk": "Single file may become too large and complex for maintenance",
+            "probability": "High",
+            "impact": "High",
+            "mitigation": "Strict code organization, consider minimal build process for optimization"
+          },
+          {
+            "risk": "Advanced features may overwhelm core simplicity value proposition",
+            "probability": "Medium",
+            "impact": "High",
+            "mitigation": "Progressive disclosure UI, maintain beginner mode, extensive user testing"
+          },
+          {
+            "risk": "Multi-model support complexity may introduce compatibility issues",
+            "probability": "Medium",
+            "impact": "Medium",
+            "mitigation": "Thorough testing with actual AI models, fallback to universal format"
+          },
+          {
+            "risk": "Performance may degrade with advanced features and large data sets",
+            "probability": "High",
+            "impact": "Medium",
+            "mitigation": "Lazy loading, efficient algorithms, performance monitoring"
+          }
+        ],
+        "success_criteria": [
+          "Single HTML file under 1.2MB that maintains fast loading and responsive interactions",
+          "Users achieve professional-grade prompt optimization in under 60 seconds",
+          "Advanced features used by 60% of active users within first month",
+          "Prompt scoring algorithm shows 80% correlation with actual AI response quality",
+          "Multi-model support works correctly with Claude, GPT, and Gemini",
+          "Sharing functionality enables effective team collaboration and knowledge transfer",
+          "File remains portable and works without internet connection or server setup"
+        ]
+      }
+    ],
+    "overall_strategy": {
+      "incremental_value_delivery": "Each phase delivers increasing sophistication while maintaining the core single-file simplicity. Phase 1 proves the three-stage mixing concept works. Phase 2 adds professional features that users need daily. Phase 3 creates advanced optimization tools for power users and teams.",
+      "single_file_philosophy": "Maintain the radical simplicity of a single HTML file that works anywhere, while progressively enhancing functionality. This ensures maximum portability, zero setup friction, and universal compatibility.",
+      "complexity_management": "Use progressive disclosure and smart defaults to hide complexity from beginners while providing advanced controls for power users. Core workflow remains simple while advanced features are opt-in.",
+      "technical_architecture": "Pure HTML/CSS/JavaScript with no build process or external dependencies. Use modern browser APIs (localStorage, clipboard, file API) while maintaining compatibility. Optimize for performance through efficient DOM manipulation and smart caching.",
+      "user_experience_evolution": "Start with functional but minimal UI, evolve to polished professional interface, finally achieve advanced optimization platform - all while maintaining the core 2-minute prompt generation workflow.",
+      "validation_strategy": "Each phase must prove value before advancing. Phase 1 validates core concept. Phase 2 validates professional utility. Phase 3 validates advanced features for serious prompt engineering workflows."
+    }
+  }
+}
